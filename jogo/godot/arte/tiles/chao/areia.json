@@ -1,0 +1,9 @@
+{
+ "tipo": "tile",
+ "papel": "chao",
+ "emendavel": true,
+ "quadro": [
+  32,
+  32
+ ]
+}

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RochaDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dados/rocha_def.gd" id="1"]
+[ext_resource type="Texture2D" path="res://arte/tiles/paredes/kimberlito.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"kimberlito"
+nome = "Kimberlito"
+classe = "Rocha ultramáfica (chaminé)"
+descricao = "Magma vindo de mais de 150 km de profundidade em erupção explosiva: traz diamantes e fragmentos das rochas que atravessou."
+dureza = 2
+resistencia = 11
+tileset_parede = ExtResource("2")
+minerais_hospedados = Array[StringName]([&"diamante"])

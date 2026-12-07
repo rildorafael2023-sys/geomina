@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RochaDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/dados/rocha_def.gd" id="1"]
+[ext_resource type="Texture2D" path="res://arte/tiles/paredes/pegmatito.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"pegmatito"
+nome = "Pegmatito"
+classe = "Rocha ígnea de cristais gigantes"
+descricao = "Último magma granítico, rico em água e elementos raros: turmalina, berilo, quartzo."
+dureza = 2
+resistencia = 9
+tileset_parede = ExtResource("2")
+minerais_hospedados = Array[StringName]([&"turmalina"])

@@ -1,0 +1,214 @@
+GIMP Palette
+Name: Paleta mestra
+Columns: 5
+#
+ 80  20  13	pele_0
+158  98  69	pele_1
+212 154 106	pele_2
+232 188 138	pele_3
+244 220 180	pele_4
+ 48   3   6	cabelo_0
+ 81  39  25	cabelo_1
+110  68  41	cabelo_2
+163 127  96	cabelo_3
+206 184 158	cabelo_4
+ 53   0   2	couro_0
+107  54  31	couro_1
+143  91  51	couro_2
+186 144 101	couro_3
+219 194 159	couro_4
+ 70  32   0	caqui_0
+144 107  61	caqui_1
+191 164 106	caqui_2
+218 194 143	caqui_3
+239 221 185	caqui_4
+ 36  26   0	oliva_0
+ 62  86  42	oliva_1
+111 122  67	oliva_2
+164 165 114	oliva_3
+211 204 168	oliva_4
+ 57   0  27	lenco_0
+142  24  51	lenco_1
+192  69  58	lenco_2
+234 127  93	lenco_3
+255 185 148	lenco_4
+ 24  14  58	jeans_0
+ 56  68 112	jeans_1
+ 75 107 152	jeans_2
+118 158 196	jeans_3
+169 204 228	jeans_4
+ 38  35  57	metal_0
+ 94 103 118	metal_1
+141 151 168	metal_2
+176 185 201	metal_3
+210 217 228	metal_4
+ 66  12   0	bronze_0
+138  74  30	bronze_1
+182 123  58	bronze_2
+211 168 104	bronze_3
+232 209 161	bronze_4
+ 73  34   0	ouro_0
+176 114   4	ouro_1
+230 180  55	ouro_2
+249 204 104	ouro_3
+255 227 171	ouro_4
+ 52   3   3	madeira_0
+103  56  36	madeira_1
+139  93  58	madeira_2
+182 145 107	madeira_3
+216 195 164	madeira_4
+  0  40  30	folha_0
+  4 109  62	folha_1
+ 79 155  69	folha_2
+145 190 103	folha_3
+201 220 154	folha_4
+  1  31  31	selva_0
+  3  88  75	selva_1
+ 47 128  97	selva_2
+116 173 135	selva_3
+179 211 178	selva_4
+ 36   3  68	cogumelo_0
+ 85  50 145	cogumelo_1
+140  80 179	cogumelo_2
+196 128 211	cogumelo_3
+238 178 232	cogumelo_4
+  0  52  64	biolum_0
+  2 150 160	biolum_1
+ 78 216 208	biolum_2
+129 236 215	biolum_3
+183 248 224	biolum_4
+ 25  15  79	agua_0
+ 51  80 151	agua_1
+ 59 128 198	agua_2
+ 96 176 232	agua_3
+152 216 249	agua_4
+ 79   0  21	lava_0
+183  48  31	lava_1
+240 106  30	lava_2
+255 160  91	lava_3
+255 207 162	lava_4
+ 43  10   4	solo_0
+ 84  57  41	solo_1
+115  90  66	solo_2
+162 143 118	solo_3
+204 194 173	solo_4
+ 75  24   1	arenito_0
+150  99  58	arenito_1
+199 155  98	arenito_2
+220 190 134	arenito_3
+239 219 180	arenito_4
+ 24  18  35	folhelho_0
+ 61  60  70	folhelho_1
+ 92  91 102	folhelho_2
+144 143 154	folhelho_3
+193 192 200	folhelho_4
+ 24  19  34	carvao_0
+ 33  31  38	carvao_1
+ 52  50  58	carvao_2
+115 113 121	carvao_3
+176 175 181	carvao_4
+ 66  30  40	granito_0
+139 103 103	granito_1
+195 155 146	granito_2
+221 187 173	granito_3
+240 217 204	granito_4
+ 51   0  19	itabirito_0
+116  40  45	itabirito_1
+158  76  58	itabirito_2
+204 132 101	itabirito_3
+235 186 155	itabirito_4
+ 30  23  42	hematita_0
+ 74  77  91	hematita_1
+111 114 130	hematita_2
+157 159 174	hematita_3
+200 202 213	hematita_4
+  3  40  34	xisto_0
+ 81  96  83	xisto_1
+123 140 125	xisto_2
+163 179 165	xisto_3
+202 214 204	xisto_4
+ 61  40  28	quartzito_0
+149 141 127	quartzito_1
+214 205 189	quartzito_2
+230 222 207	quartzito_3
+242 237 226	quartzito_4
+ 57  42  33	marmore_0
+160 156 150	marmore_1
+230 226 219	marmore_2
+239 236 229	marmore_3
+247 244 240	marmore_4
+ 25  17  39	basalto_0
+ 45  44  62	basalto_1
+ 66  70  90	basalto_2
+127 127 147	basalto_3
+185 182 197	basalto_4
+ 72  30  43	pegmatito_0
+155 110 110	pegmatito_1
+216 167 156	pegmatito_2
+236 195 178	pegmatito_3
+249 222 205	pegmatito_4
+  0  31  39	kimberlito_0
+ 42  85  88	kimberlito_1
+ 79 124 119	kimberlito_2
+131 169 159	kimberlito_3
+184 209 198	kimberlito_4
+ 25  18  36	embasamento_0
+ 64  56  65	embasamento_1
+ 94  85  96	embasamento_2
+147 138 149	embasamento_3
+196 189 197	embasamento_4
+  1  39  37	malaquita_0
+  3 107  87	malaquita_1
+ 47 156 107	malaquita_2
+122 193 136	malaquita_3
+184 223 175	malaquita_4
+ 45   6  11	cassiterita_0
+ 77  41  32	cassiterita_1
+106  69  50	cassiterita_2
+159 127 104	cassiterita_3
+204 184 163	cassiterita_4
+ 60   1  55	turmalina_0
+148  43 106	turmalina_1
+208  83 126	turmalina_2
+249 132 149	turmalina_3
+254 191 188	turmalina_4
+ 54   0  32	rubi_0
+142   0  62	rubi_1
+201  40  62	rubi_2
+247 110  91	rubi_3
+255 181 156	rubi_4
+ 41   9  74	ametista_0
+ 93  56 176	ametista_1
+156  90 216	ametista_2
+209 134 240	ametista_3
+248 181 250	ametista_4
+ 27  47  72	diamante_0
+130 156 175	diamante_1
+191 227 242	diamante_2
+205 239 248	diamante_3
+223 248 251	diamante_4
+  1  47  42	esmeralda_0
+  4 124  94	esmeralda_1
+ 47 181 108	esmeralda_2
+129 210 130	esmeralda_3
+191 232 167	esmeralda_4
+ 65  39   1	enxofre_0
+178 137   2	enxofre_1
+230 210  68	enxofre_2
+255 221 120	enxofre_3
+255 236 197	enxofre_4
+ 70  27   0	ouralem_0
+140 101  61	ouralem_1
+187 155 103	ouralem_2
+212 189 140	ouralem_3
+235 218 184	ouralem_4
+ 70  36   3	pergaminho_0
+170 142 106	pergaminho_1
+231 212 166	pergaminho_2
+245 225 186	pergaminho_3
+252 239 211	pergaminho_4
+ 37  30  50	neutro_0
+ 94  91 106	neutro_1
+138 135 152	neutro_2
+176 174 189	neutro_3
+211 210 221	neutro_4

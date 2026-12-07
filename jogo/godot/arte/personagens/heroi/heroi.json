@@ -1,0 +1,54 @@
+{
+ "tipo": "sprite",
+ "ancora": [
+  32,
+  58
+ ],
+ "fps": 10,
+ "quadro": [
+  64,
+  64
+ ],
+ "animacoes": [
+  {
+   "nome": "parado_frente",
+   "quadros": 4,
+   "linha": 0
+  },
+  {
+   "nome": "andar_frente",
+   "quadros": 6,
+   "linha": 1
+  },
+  {
+   "nome": "parado_costas",
+   "quadros": 4,
+   "linha": 2
+  },
+  {
+   "nome": "andar_costas",
+   "quadros": 6,
+   "linha": 3
+  },
+  {
+   "nome": "parado_direita",
+   "quadros": 4,
+   "linha": 4
+  },
+  {
+   "nome": "andar_direita",
+   "quadros": 6,
+   "linha": 5
+  },
+  {
+   "nome": "parado_esquerda",
+   "quadros": 4,
+   "linha": 6
+  },
+  {
+   "nome": "andar_esquerda",
+   "quadros": 6,
+   "linha": 7
+  }
+ ]
+}

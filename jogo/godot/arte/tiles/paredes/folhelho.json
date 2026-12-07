@@ -1,0 +1,9 @@
+{
+ "tipo": "parede",
+ "bits": "N=1 L=2 S=4 O=8 (vizinho aberto)",
+ "rocha": "folhelho",
+ "quadro": [
+  32,
+  56
+ ]
+}

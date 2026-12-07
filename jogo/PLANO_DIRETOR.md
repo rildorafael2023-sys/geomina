@@ -1,7 +1,10 @@
 # Plano Diretor — Ouralém (jogo de geólogo)
 
-Versão 1 · 07/12/2026 · Documento de pré-produção: análise, arquitetura técnica, direção de arte e planejamento.
-Nada aqui é implementado antes da sua aprovação das decisões da seção 10.
+Versão 2 · 07/12/2026 · Documento de pré-produção: análise, arquitetura técnica, direção de arte e planejamento.
+
+**Decisões aprovadas (07/12):** Godot 4 + GDScript · **tiles de 32 px** · nativo para **PC** · mundo **híbrido** ·
+**sprites com regras rígidas extremas como prioridade** · nome do jogo a definir depois (fica só em `project.godot`).
+Projeto em `jogo/godot/`; regras de arte em `jogo/godot/docs/GUIA_DE_ESTILO.md`.
 
 Core Keeper é **referência de execução** (qualidade de pixel art, perspectiva, iluminação, animação, acabamento).
 O **conteúdo** — história, universo, personagens, mecânicas, progressão — é seu. Nenhum sprite, interface,
@@ -197,22 +200,19 @@ Minério dentro da rocha segue o mesmo cuidado (veio, disseminado, geodo, camada
 Mesma escala de pixel do mundo; painéis em *9‑slice* com moldura de couro/madeira/latão (equipamento de campo);
 **fonte bitmap própria** com acentos do português; ícones de itens desenhados no mesmo estilo dos sprites.
 
-## 6. Padrão de resolução
+## 6. Padrão de resolução (decidido: 32 px)
 
 | Elemento | Tamanho |
 |---|---|
-| **Tile (grade)** | **16×16 px** |
-| Face frontal da parede | 16×8 px (topo 16×16) |
-| Herói e humanoides | ~16×24 px visíveis, quadro de 32×32 px |
-| Criaturas pequenas / médias / grandes | 16×16 / 32×32 / 48–64 px |
-| Chefes | 64–128 px |
-| Ícones de itens | 16×16 px (32×32 na caderneta) |
-| Tela base (resolução interna) | **480×270 px** (≈ 30×17 tiles visíveis) |
+| **Tile (grade)** | **32×32 px** |
+| Parede | topo 32×32 + face frontal 32×24 (quadro 32×56) |
+| Herói e humanoides | ~24×40 px visíveis, quadro de 64×64 px (âncora nos pés) |
+| Criaturas pequenas / médias / grandes | 32 / 64 / 96 px |
+| Chefes | 128–192 px |
+| Ícones de itens | 32×32 px |
+| Tela base (resolução interna) | **960×540 px** (30×17 tiles visíveis) |
 
-**Por que 16 px:** é a densidade da referência e mantém tudo coerente e produzível. A nitidez na tela vem da
-**escala inteira**: 1080p = ×4, 1440p = ×5, 4K = ×8 — pixels perfeitamente quadrados, sem borrão.
-Em telas que não dividem exato, o jogo mostra um pouco mais de mundo em vez de distorcer. Luz, *bloom*
-e partículas finas são calculadas na resolução real do monitor, o que dá o aspecto "alta resolução" sem quebrar o pixel art.
+**Nitidez:** escala inteira — 1080p = ×2, 4K = ×4; em 1440p a escala é ×2 e o jogo mostra mais área, sem distorcer.
 
 **Animações** (10–12 quadros/s, 4 direções; esquerda espelhada):
 
@@ -239,7 +239,7 @@ ouralem/                         (projeto Godot)
 │   ├── criaturas/  estruturas/  dialogos/
 ├── arte/
 │   ├── paleta/                  (paleta mestra + sub‑paletas, .gpl e .png)
-│   ├── tiles/<bioma>/           (tilesets 16 px com autotile)
+│   ├── tiles/<bioma>/           (tilesets 32 px com autotile)
 │   ├── personagens/jonas/       (spritesheets por ação)
 │   ├── criaturas/<nome>/
 │   ├── objetos/  itens/  minerais/
@@ -269,7 +269,7 @@ cedo a uma **fatia vertical** (um bioma completo, no padrão final) antes de mul
 
 | Fase | Entrega | Critério de aceite |
 |---|---|---|
-| **0 · Fundação** | Projeto Godot, pipeline pixel‑perfect, build Web/PC automatizada, cena de teste | Herói placeholder anda num mapa 16 px nítido em 1080p e 4K; build Web abre na página |
+| **0 · Fundação** | Projeto Godot, pipeline pixel‑perfect, build PC automatizada, cena de teste | Herói anda num mapa 32 px nítido em 1080p e 4K; build PC automatizada |
 | **1 · Guia de estilo** | Paleta mestra, sub‑paletas, folha de estilo, Jonas com todas as animações, 3 rochas + 2 minérios de amostra | Você aprova o visual antes da produção em massa |
 | **2 · Mundo vivo** | Chunks, gerador geológico (etapas 1–4), mineração com rachaduras e fragmentos, salvar/carregar | Mapa grande sem engasgos; minerar → salvar → recarregar mantém tudo |
 | **3 · Luz e atmosfera** | Grade de luz, tochas, bloom, névoa, partículas por material | Cavernas escuras de verdade; 60 FPS com 200+ fontes de luz |
@@ -291,12 +291,13 @@ e capturas/vídeos de progresso a cada entrega.
 - **Web.** Godot no navegador é mais pesado que no PC; a build Web é para testes, a experiência principal é a do PC.
 - **Escopo.** A fatia vertical (Fase 4) é o ponto de checagem: se o padrão não estiver lá, corrigimos antes de produzir mais.
 
-## 10. Decisões que preciso de você
+## 10. Decisões
 
-1. **Motor:** Godot 4 + GDScript (recomendado)?
-2. **Tile de 16 px** com escala inteira (recomendado), ou manter 32 px como no protótipo (mais detalhe por tile, mais trabalho de arte, menos próximo da referência)?
-3. **Plataforma principal:** PC (recomendado), com build Web para testes? Celular entra no plano?
-4. **Personagem e história:** mantemos Jonas Pedreira, Ouralém, as tábuas, o Guardião e a fuga?
-5. **Mundo:** híbrido (gerado pela geologia + Ouralém e pontos da história feitos à mão) — recomendado — ou totalmente fixo?
-
-Com as respostas, começo pela Fase 0 e Fase 1.
+| Pergunta | Decisão (07/12) |
+|---|---|
+| Motor | Godot 4 + GDScript |
+| Tamanho do tile | 32 px |
+| Plataforma | PC nativo |
+| Nome / personagem | nome do jogo muda depois (provisório em `project.godot`) |
+| Mundo | híbrido: gerado pela geologia + pontos da história feitos à mão |
+| Prioridade | sprites com regras rígidas extremas (validador automático, ver Guia de Estilo) |

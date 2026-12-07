@@ -1,0 +1,349 @@
+{
+ "rampas": {
+  "pele": [
+   "#50140d",
+   "#9e6245",
+   "#d49a6a",
+   "#e8bc8a",
+   "#f4dcb4"
+  ],
+  "cabelo": [
+   "#300306",
+   "#512719",
+   "#6e4429",
+   "#a37f60",
+   "#ceb89e"
+  ],
+  "couro": [
+   "#350002",
+   "#6b361f",
+   "#8f5b33",
+   "#ba9065",
+   "#dbc29f"
+  ],
+  "caqui": [
+   "#462000",
+   "#906b3d",
+   "#bfa46a",
+   "#dac28f",
+   "#efddb9"
+  ],
+  "oliva": [
+   "#241a00",
+   "#3e562a",
+   "#6f7a43",
+   "#a4a572",
+   "#d3cca8"
+  ],
+  "lenco": [
+   "#39001b",
+   "#8e1833",
+   "#c0453a",
+   "#ea7f5d",
+   "#ffb994"
+  ],
+  "jeans": [
+   "#180e3a",
+   "#384470",
+   "#4b6b98",
+   "#769ec4",
+   "#a9cce4"
+  ],
+  "metal": [
+   "#262339",
+   "#5e6776",
+   "#8d97a8",
+   "#b0b9c9",
+   "#d2d9e4"
+  ],
+  "bronze": [
+   "#420c00",
+   "#8a4a1e",
+   "#b67b3a",
+   "#d3a868",
+   "#e8d1a1"
+  ],
+  "ouro": [
+   "#492200",
+   "#b07204",
+   "#e6b437",
+   "#f9cc68",
+   "#ffe3ab"
+  ],
+  "madeira": [
+   "#340303",
+   "#673824",
+   "#8b5d3a",
+   "#b6916b",
+   "#d8c3a4"
+  ],
+  "folha": [
+   "#00281e",
+   "#046d3e",
+   "#4f9b45",
+   "#91be67",
+   "#c9dc9a"
+  ],
+  "selva": [
+   "#011f1f",
+   "#03584b",
+   "#2f8061",
+   "#74ad87",
+   "#b3d3b2"
+  ],
+  "cogumelo": [
+   "#240344",
+   "#553291",
+   "#8c50b3",
+   "#c480d3",
+   "#eeb2e8"
+  ],
+  "biolum": [
+   "#003440",
+   "#0296a0",
+   "#4ed8d0",
+   "#81ecd7",
+   "#b7f8e0"
+  ],
+  "agua": [
+   "#190f4f",
+   "#335097",
+   "#3b80c6",
+   "#60b0e8",
+   "#98d8f9"
+  ],
+  "lava": [
+   "#4f0015",
+   "#b7301f",
+   "#f06a1e",
+   "#ffa05b",
+   "#ffcfa2"
+  ],
+  "solo": [
+   "#2b0a04",
+   "#543929",
+   "#735a42",
+   "#a28f76",
+   "#ccc2ad"
+  ],
+  "arenito": [
+   "#4b1801",
+   "#96633a",
+   "#c79b62",
+   "#dcbe86",
+   "#efdbb4"
+  ],
+  "folhelho": [
+   "#181223",
+   "#3d3c46",
+   "#5c5b66",
+   "#908f9a",
+   "#c1c0c8"
+  ],
+  "carvao": [
+   "#181322",
+   "#211f26",
+   "#34323a",
+   "#737179",
+   "#b0afb5"
+  ],
+  "granito": [
+   "#421e28",
+   "#8b6767",
+   "#c39b92",
+   "#ddbbad",
+   "#f0d9cc"
+  ],
+  "itabirito": [
+   "#330013",
+   "#74282d",
+   "#9e4c3a",
+   "#cc8465",
+   "#ebba9b"
+  ],
+  "hematita": [
+   "#1e172a",
+   "#4a4d5b",
+   "#6f7282",
+   "#9d9fae",
+   "#c8cad5"
+  ],
+  "xisto": [
+   "#032822",
+   "#516053",
+   "#7b8c7d",
+   "#a3b3a5",
+   "#cad6cc"
+  ],
+  "quartzito": [
+   "#3d281c",
+   "#958d7f",
+   "#d6cdbd",
+   "#e6decf",
+   "#f2ede2"
+  ],
+  "marmore": [
+   "#392a21",
+   "#a09c96",
+   "#e6e2db",
+   "#efece5",
+   "#f7f4f0"
+  ],
+  "basalto": [
+   "#191127",
+   "#2d2c3e",
+   "#42465a",
+   "#7f7f93",
+   "#b9b6c5"
+  ],
+  "pegmatito": [
+   "#481e2b",
+   "#9b6e6e",
+   "#d8a79c",
+   "#ecc3b2",
+   "#f9decd"
+  ],
+  "kimberlito": [
+   "#001f27",
+   "#2a5558",
+   "#4f7c77",
+   "#83a99f",
+   "#b8d1c6"
+  ],
+  "embasamento": [
+   "#191224",
+   "#403841",
+   "#5e5560",
+   "#938a95",
+   "#c4bdc5"
+  ],
+  "malaquita": [
+   "#012725",
+   "#036b57",
+   "#2f9c6b",
+   "#7ac188",
+   "#b8dfaf"
+  ],
+  "cassiterita": [
+   "#2d060b",
+   "#4d2920",
+   "#6a4532",
+   "#9f7f68",
+   "#ccb8a3"
+  ],
+  "turmalina": [
+   "#3c0137",
+   "#942b6a",
+   "#d0537e",
+   "#f98495",
+   "#febfbc"
+  ],
+  "rubi": [
+   "#360020",
+   "#8e003e",
+   "#c9283e",
+   "#f76e5b",
+   "#ffb59c"
+  ],
+  "ametista": [
+   "#29094a",
+   "#5d38b0",
+   "#9c5ad8",
+   "#d186f0",
+   "#f8b5fa"
+  ],
+  "diamante": [
+   "#1b2f48",
+   "#829caf",
+   "#bfe3f2",
+   "#cdeff8",
+   "#dff8fb"
+  ],
+  "esmeralda": [
+   "#012f2a",
+   "#047c5e",
+   "#2fb56c",
+   "#81d282",
+   "#bfe8a7"
+  ],
+  "enxofre": [
+   "#412701",
+   "#b28902",
+   "#e6d244",
+   "#ffdd78",
+   "#ffecc5"
+  ],
+  "ouralem": [
+   "#461b00",
+   "#8c653d",
+   "#bb9b67",
+   "#d4bd8c",
+   "#ebdab8"
+  ],
+  "pergaminho": [
+   "#462403",
+   "#aa8e6a",
+   "#e7d4a6",
+   "#f5e1ba",
+   "#fcefd3"
+  ],
+  "neutro": [
+   "#251e32",
+   "#5e5b6a",
+   "#8a8798",
+   "#b0aebd",
+   "#d3d2dd"
+  ]
+ },
+ "grupos": {
+  "pele": "personagem",
+  "cabelo": "personagem",
+  "couro": "personagem",
+  "caqui": "personagem",
+  "oliva": "personagem",
+  "lenco": "personagem",
+  "jeans": "personagem",
+  "metal": "material",
+  "bronze": "material",
+  "ouro": "material",
+  "madeira": "material",
+  "folha": "natureza",
+  "selva": "natureza",
+  "cogumelo": "natureza",
+  "biolum": "natureza",
+  "agua": "natureza",
+  "lava": "natureza",
+  "solo": "natureza",
+  "arenito": "rocha",
+  "folhelho": "rocha",
+  "carvao": "rocha",
+  "granito": "rocha",
+  "itabirito": "rocha",
+  "hematita": "rocha",
+  "xisto": "rocha",
+  "quartzito": "rocha",
+  "marmore": "rocha",
+  "basalto": "rocha",
+  "pegmatito": "rocha",
+  "kimberlito": "rocha",
+  "embasamento": "rocha",
+  "malaquita": "mineral",
+  "cassiterita": "mineral",
+  "turmalina": "mineral",
+  "rubi": "mineral",
+  "ametista": "mineral",
+  "diamante": "mineral",
+  "esmeralda": "mineral",
+  "enxofre": "mineral",
+  "ouralem": "civilizacao",
+  "pergaminho": "interface",
+  "neutro": "interface"
+ },
+ "indices": [
+  "tinta",
+  "sombra",
+  "base",
+  "luz",
+  "brilho"
+ ]
+}
