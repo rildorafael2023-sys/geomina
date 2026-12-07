@@ -31,4 +31,5 @@ Ao terminar, marca o item com `[x]` e a data, e anota no Diário abaixo.
 - [ ] Atualizar artes conceituais e vídeos ao final da semana
 
 ## Diário
+- 07/12 — Recebida a Diretriz Mestre: ciclos automáticos pausados; plano em PLANO_DIRETOR.md aguardando aprovação.
 - 07/12 — Versão jogável publicada; artes conceituais (4K) e vídeos gerados.
