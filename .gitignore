@@ -19,3 +19,6 @@ dados_locais/
 
 # arquivos reais da mina usados em testes locais (confidenciais)
 dados_reais/
+
+# quadros temporários dos vídeos do jogo
+jogo/.quadros_*/

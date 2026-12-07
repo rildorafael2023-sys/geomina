@@ -686,8 +686,8 @@
   function dim(a) { cx.fillStyle = 'rgba(8,4,14,' + a + ')'; cx.fillRect(0, 0, DW, DH); }
 
   function drawLogo(cxp, cyp, sc) {
-    txt('JONAS PEDREIRA', cxp, cyp - 62 * sc, 22 * sc, '#e8c07a', 'center');
-    txt('e o Reino Perdido de', cxp, cyp - 34 * sc, 18 * sc, '#f0e6d0', 'center', 'alphabetic', 'italic');
+    txt('JONAS PEDREIRA', cxp, cyp - 62 * sc * U, 22 * sc, '#e8c07a', 'center');
+    txt('e o Reino Perdido de', cxp, cyp - 34 * sc * U, 18 * sc, '#f0e6d0', 'center', 'alphabetic', 'italic');
     cx.font = FONT(86 * U * sc);
     cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
     const y = cyp + 50 * sc * U;

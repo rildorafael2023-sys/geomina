@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Folhas de conceito — Ouralém</title>
+<style>html,body{margin:0;background:#120a18}canvas{display:block;width:1920px;height:1080px}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../js/core.js"></script><script src="../js/world.js"></script><script src="../js/sprites.js"></script>
+<script>
+'use strict';
+const qs = new URLSearchParams(location.search), folha = qs.get('folha') || 'personagem';
+const D = window.devicePixelRatio || 1, Wd = 1920, Hd = 1080;
+const c = document.getElementById('c'); c.width = Wd * D; c.height = Hd * D;
+const x = c.getContext('2d'); x.scale(D, D); x.imageSmoothingEnabled = false;
+const F = (s, w) => (w || 'bold') + ' ' + s + 'px "Trebuchet MS", "Segoe UI", Verdana, sans-serif';
+function T(s, X, Y, size, col, al, w, stroke) {
+  x.font = F(size, w); x.textAlign = al || 'left'; x.textBaseline = 'alphabetic';
+  if (stroke !== false) { x.lineJoin = 'round'; x.lineWidth = size * 0.2; x.strokeStyle = '#120a18'; x.strokeText(s, X, Y); }
+  x.fillStyle = col || '#fff'; x.fillText(s, X, Y);
+}
+function S(img, X, Y, k, flip) { x.imageSmoothingEnabled = false; if (flip) { x.save(); x.translate(X + img.width * k, Y); x.scale(-1, 1); x.drawImage(img, 0, 0, img.width * k, img.height * k); x.restore(); } else x.drawImage(img, X, Y, img.width * k, img.height * k); }
+function wrap(s, maxW, size, w) { x.font = F(size, w || 'normal'); const out = []; let cur = ''; for (const wd of s.split(' ')) { const t = cur ? cur + ' ' + wd : wd; if (x.measureText(t).width > maxW && cur) { out.push(cur); cur = wd; } else cur = t; } if (cur) out.push(cur); return out; }
+function fundo(a, b) {
+  const g = x.createLinearGradient(0, 0, 0, Hd); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, Wd, Hd);
+  // textura de papel/caverna
+  for (let i = 0; i < 4000; i++) { x.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.025) + ')'; x.fillRect(Math.random() * Wd, Math.random() * Hd, 2, 2); }
+}
+function moldura(titulo, sub) {
+  x.strokeStyle = '#e8c07a'; x.lineWidth = 4; x.strokeRect(24, 24, Wd - 48, Hd - 48);
+  x.strokeStyle = '#7a5a30'; x.lineWidth = 2; x.strokeRect(34, 34, Wd - 68, Hd - 68);
+  T(titulo, 70, 100, 46, '#ffd23a');
+  if (sub) T(sub, 72, 136, 20, '#c8b8e0', 'left', 'italic');
+  T('JONAS PEDREIRA E O REINO PERDIDO DE OURALÉM — arte conceitual', Wd - 70, Hd - 50, 15, '#8a7a98', 'right', 'normal');
+}
+function glow(X, Y, r, col, a) { x.save(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = a || 0.5; x.drawImage(G.glow(col), X - r, Y - r, r * 2, r * 2); x.restore(); }
+function cartao(X, Y, w, h) { x.fillStyle = 'rgba(20,12,30,0.75)'; x.fillRect(X, Y, w, h); x.strokeStyle = '#e8c07a'; x.lineWidth = 2; x.strokeRect(X, Y, w, h); }
+
+if (folha === 'personagem') {
+  fundo('#2a1c34', '#120a18');
+  moldura('Jonas Pedreira — o geólogo', 'Folha de personagem · pixel art 3/4 · paleta e equipamento de campo');
+  // pose principal gigante
+  glow(380, 560, 380, '#ffd890', 0.45);
+  S(G.heroSprite(0, 0, 0), 220, 260, 11);
+  T('Pose principal', 380, 760 + 40, 20, '#e8c07a', 'center');
+  // giros e quadros de caminhada
+  T('Direções e ciclo de caminhada (4 quadros)', 720, 210, 22, '#ffffff');
+  const dirs = [['Frente', 0, false], ['Costas', 1, false], ['Perfil D', 2, false], ['Perfil E', 2, true]];
+  dirs.forEach(([n, d, fl], r) => {
+    T(n, 720, 268 + r * 140, 16, '#c8b8e0');
+    for (let f = 0; f < 4; f++) S(G.heroSprite(d, f, 0), 820 + f * 110, 220 + r * 140, 3.2, fl);
+  });
+  // ações
+  T('Ações', 1300, 210, 22, '#ffffff');
+  const hp = (X, Y, k, ang, d) => { S(G.heroSprite(d, 0, 1), X, Y, k); x.save(); x.translate(X + 22 * k, Y + 18 * k); x.rotate(ang); S(G.hammerSprite(), -2 * k, -4 * k, k); x.restore(); };
+  hp(1300, 240, 4, -2.2, 0); T('Martelo erguido', 1360, 430, 15, '#c8b8e0', 'center');
+  S(G.heroSprite(0, 0, 2), 1480, 240, 4); x.save(); x.translate(1480 + 22 * 4, 240 + 18 * 4); x.rotate(0.5); S(G.hammerSprite(), -8, -16, 4); x.restore(); T('Golpe', 1540, 430, 15, '#c8b8e0', 'center');
+  S(G.heroSprite(0, 0, 0), 1660, 240, 4); S(G.bateiaSprite(), 1665, 330, 4); T('Bateia', 1720, 430, 15, '#c8b8e0', 'center');
+  // equipamento
+  T('Equipamento de campo', 1300, 500, 22, '#ffffff');
+  const eq = [
+    [G.hammerSprite(), 'Martelo geológico', 'Ponta de picareta para rocha, cabeça para quebrar amostras. Evolui para bronze e aço.'],
+    [G.bateiaSprite(), 'Bateia', 'Concentra ouro de aluvião: denso (19,3 g/cm³), ele fica no fundo.'],
+    [G.objSprite({ k: 'tocha' }), 'Tochas', 'Feitas com carvão. Luz permanente na escuridão.'],
+    [null, 'Magnetômetro', 'Detecta anomalias e revela minério através da rocha.'],
+    [null, 'Lupa e caderneta', 'Identifica rochas e registra fichas de cada jazida.'],
+  ];
+  eq.forEach(([img, n, d], i) => {
+    const Y = 530 + i * 92;
+    cartao(1300, Y, 560, 80);
+    if (img) S(img, 1316, Y + 18, 3);
+    else if (n === 'Magnetômetro') { x.fillStyle = '#3a4a5a'; x.fillRect(1320, Y + 18, 48, 40); x.fillStyle = '#9ad8ff'; x.fillRect(1326, Y + 24, 36, 20); x.strokeStyle = '#e04040'; x.lineWidth = 3; x.beginPath(); x.moveTo(1344, Y + 44); x.lineTo(1356, Y + 28); x.stroke(); }
+    else { x.fillStyle = '#6a3e1e'; x.fillRect(1324, Y + 14, 36, 50); x.fillStyle = '#f0e0b0'; x.fillRect(1328, Y + 18, 28, 42); x.fillStyle = '#c03030'; x.fillRect(1348, Y + 14, 5, 18); }
+    T(n, 1400, Y + 32, 18, '#ffe6a0');
+    wrap(d, 440, 14).forEach((l, k) => T(l, 1400, Y + 54 + k * 18, 14, '#d8d0e8', 'left', 'normal', false));
+  });
+  // paleta
+  T('Paleta', 720, 800, 22, '#ffffff');
+  Object.entries(G.CORES_JONAS).forEach(([k, v], i) => {
+    const X = 720 + (i % 11) * 50, Y = 820 + Math.floor(i / 11) * 70;
+    x.fillStyle = v; x.fillRect(X, Y, 40, 40); x.strokeStyle = '#120a18'; x.lineWidth = 2; x.strokeRect(X, Y, 40, 40);
+    T(k, X + 20, Y + 56, 11, '#a898b8', 'center', 'normal', false);
+  });
+  wrap('Inspirado nos aventureiros-arqueólogos do cinema, mas com alma de geólogo de campo brasileiro: chapéu de aba larga, colete cheio de bolsos (lápis vermelho para a caderneta), bolsa de amostras na cintura, mochila com saco de dormir e o inseparável martelo.', 520, 16).forEach((l, k) => T(l, 110, 850 + k * 22, 16, '#e0d6ec', 'left', 'italic', false));
+}
+
+if (folha === 'minerais') {
+  fundo('#1e1428', '#0c0812');
+  moldura('Minerais e jazidas de Ouralém', '12 minerais, cada um em sua rocha hospedeira — geologia real dentro do jogo');
+  G.MINERAIS.forEach((M, i) => {
+    const col = i % 4, row = Math.floor(i / 4);
+    const X = 70 + col * 452, Y = 170 + row * 285, w = 430, h = 268;
+    cartao(X, Y, w, h);
+    glow(X + 80, Y + 90, 110, M.cor === '#24222a' ? '#8a8aa0' : M.cor, 0.35);
+    S(G.mineralIcon(i), X + 22, Y + 30, 7);
+    T(M.nome, X + 150, Y + 52, 24, M.cor === '#24222a' ? '#d0d0e0' : M.cor);
+    T(M.formula.length > 22 ? M.formula.slice(0, 22) + '…' : M.formula, X + 150, Y + 78, 15, '#ffffff', 'left', 'normal');
+    T('Mohs ' + M.mohs, X + 150, Y + 102, 14, '#c8d0e0', 'left', 'normal');
+    T(M.sistema, X + 150, Y + 122, 14, '#c8d0e0', 'left', 'normal');
+    // amostra na rocha hospedeira
+    const host = { carvao: 33, quartzo: 37, malaquita: 32, cassiterita: 34, hematita: 35, ouro: 37, turmalina: 40, rubi: 38, ametista: 39, enxofre: 39, diamante: 41, esmeralda: 36 }[M.id];
+    x.drawImage(G.wallTop(host, i, 1), X + 22, Y + 160, 64, 64); x.drawImage(G.oreTex(i, i, 1, false), X + 22, Y + 160, 64, 64);
+    x.drawImage(G.wallFace(host, i, 1), X + 22, Y + 224, 64, 32); x.drawImage(G.oreTex(i, i, 1, true), X + 22, Y + 224, 64, 32);
+    T('Hospedeira: ' + M.hosp, X + 100, Y + 168, 13, '#ffe6a0');
+    wrap(M.amb, w - 116, 12).slice(0, 5).forEach((l, k) => T(l, X + 100, Y + 188 + k * 16, 12, '#d8d0e8', 'left', 'normal', false));
+  });
+}
+
+if (folha === 'rochas') {
+  fundo('#1a1622', '#0a080e');
+  moldura('Litologias — as paredes da caverna', 'Cada rocha tem textura própria na face: estratificação, bandamento, foliação, disjunção colunar, brecha...');
+  const ids = Object.keys(G.ROCHAS).map(Number);
+  ids.forEach((t, i) => {
+    const R = G.ROCHAS[t], col = i % 5, row = Math.floor(i / 5);
+    const X = 70 + col * 362, Y = 170 + row * 290, w = 344, h = 272;
+    cartao(X, Y, w, h);
+    // bloco 3/4 ampliado
+    for (let k = 0; k < 2; k++) {
+      if (t === G.T.CASCATA) { x.drawImage(G.liquid('agua', k), X + 20 + k * 64, Y + 20, 64, 64); x.fillStyle = '#7fd0f2'; x.fillRect(X + 20 + k * 64, Y + 84, 64, 32); }
+      else { x.drawImage(G.wallTop(t, k, 3), X + 20 + k * 64, Y + 20, 64, 64); x.drawImage(G.wallFace(t, k, 3), X + 20 + k * 64, Y + 84, 64, 32); }
+    }
+    T(R.nome, X + 165, Y + 42, 19, '#ffe6a0');
+    wrap(R.tipo, 170, 13, 'bold').forEach((l, k) => T(l, X + 165, Y + 64 + k * 16, 13, '#c8b8e0', 'left', 'bold', false));
+    T(R.tier >= 99 ? 'Indestrutível' : 'Martelo nível ' + R.tier, X + 165, Y + 112, 12, R.tier >= 2 ? '#ff9a8a' : '#9affb0', 'left', 'bold', false);
+    wrap(R.desc, w - 40, 13).slice(0, 7).forEach((l, k) => T(l, X + 20, Y + 146 + k * 18, 13, '#e0d6ec', 'left', 'normal', false));
+  });
+}
+
+if (folha === 'bestiario') {
+  fundo('#221428', '#0c0812');
+  moldura('Bestiário da caverna', 'Criaturas de Ouralém e o Guardião do Coração');
+  const bs = [
+    ['besouro', 'Besouro-de-caverna', 'Floresta e Cachoeiras', 'Carapaça iridescente que reflete os cogumelos. Persegue quem se aproxima.'],
+    ['morcego', 'Morcego-de-ouro', 'Todos os biomas', 'Voa em oito em volta dos ninhos e mergulha sobre intrusos. Olhos de pirita.'],
+    ['tatu', 'Tatu-de-pedra', 'Selva e Ouralém', 'Enrola-se em bola e rola em linha reta. Ao bater na parede fica tonto: dano dobrado!'],
+    ['salamandra', 'Salamandra-de-basalto', 'Caldeira Adormecida', 'Rápida, imune à lava. Manchas de enxofre denunciam onde vive.'],
+    ['aranha', 'Aranha-de-cristal', 'Câmara dos Cristais', 'Espinhos de quartzo nas costas. Dá um bote quando chega perto.'],
+  ];
+  bs.forEach(([k, n, b, d], i) => {
+    const X = 70, Y = 170 + i * 168, w = 900, h = 152;
+    cartao(X, Y, w, h);
+    const s = G.mobSprite(k, 0), s2 = G.mobSprite(k, 1, k === 'tatu' ? '' : '');
+    S(s, X + 30, Y + 76 - s.height * 2.5, 5);
+    if (k === 'tatu') S(G.mobSprite('tatu', 0, 'bola'), X + 200, Y + 30, 4); else S(s2, X + 200, Y + 76 - s2.height * 2.5, 5);
+    T(n, X + 380, Y + 46, 24, '#ffe6a0');
+    T(b, X + 380, Y + 72, 15, '#9ad8ff', 'left', 'italic');
+    wrap(d, 490, 15).forEach((l, k2) => T(l, X + 380, Y + 100 + k2 * 20, 15, '#e0d6ec', 'left', 'normal', false));
+  });
+  // Guardião
+  cartao(1000, 170, 850, 828);
+  glow(1425, 520, 420, '#ffd84a', 0.35);
+  S(G.mobSprite('golem', 0), 1240, 230, 6.4);
+  T('Guardião de Ouralém', 1425, 760, 34, '#ffd84a', 'center');
+  T('Chefe · Santuário', 1425, 794, 17, '#9ad8ff', 'center', 'italic');
+  wrap('Golem de mármore lavrado pelos reis-geólogos. Desperta quando as três Tábuas Rúnicas são encaixadas no portal. Golpeia o chão (fuja do círculo vermelho) e faz chover pedras do teto. Na metade da vida, fica mais rápido. Derrotá-lo abre o caminho até o Coração de Ouralém.', 760, 16).forEach((l, k) => T(l, 1045, 840 + k * 24, 16, '#e0d6ec', 'left', 'normal', false));
+  S(G.mobSprite('pedra', 0), 1700, 880, 3); T('Pedra rolante', 1745, 990, 13, '#c8b8e0', 'center', 'normal', false);
+}
+
+if (folha === 'objetos') {
+  fundo('#1a2420', '#0a0e0c');
+  moldura('Cenário e objetos', 'Vegetação luminosa, ruínas de mármore, acampamento e relíquias');
+  const grupos = [
+    ['Floresta e Selva', [{ k: 'cogumelo', cor: 0 }, { k: 'cogumelo', cor: 1, v: 1 }, { k: 'arvore' }, { k: 'samambaia' }, { k: 'arbusto', v: 1 }, { k: 'flor' }, { k: 'flor', v: 1 }, { k: 'cogumelinho', v: 1 }, { k: 'junco' }, { k: 'vitoria', v: 1 }]],
+    ['Cristais e Caldeira', [{ k: 'cristal', cor: 0 }, { k: 'cristal', cor: 1 }, { k: 'cristal', cor: 2 }, { k: 'estalagmite' }, { k: 'obsidiana' }, { k: 'fumarola' }, { k: 'tronco' }, { k: 'ossos' }, { k: 'pedregulho' }]],
+    ['Ouralém', [{ k: 'coluna' }, { k: 'colunaq' }, { k: 'estatua' }, { k: 'selo' }, { k: 'altar', coracao: true }, { k: 'tabua' }, { k: 'braseiro' }, { k: 'bau' }, { k: 'placa' }, { k: 'entulho' }]],
+    ['Acampamento', [{ k: 'elevador' }, { k: 'barraca' }, { k: 'bancada' }, { k: 'caixote' }, { k: 'tocha' }]],
+  ];
+  let Y = 170;
+  grupos.forEach(([n, objs]) => {
+    T(n, 80, Y + 20, 22, '#ffe6a0');
+    let X = 80;
+    const k = n === 'Acampamento' ? 1.7 : 2.1;
+    const hmax = Math.max(...objs.map((o) => G.objSprite(o).height)) * k;
+    objs.forEach((o) => { const s = G.objSprite(o); if (o.k === 'cogumelo' || o.k === 'cristal') glow(X + s.width * k / 2, Y + 40 + hmax - s.height * k * 0.6, s.width * k, o.k === 'cristal' ? ['#b080ff', '#60e0ff', '#ff70c8'][o.cor] : o.cor ? '#ff5ce0' : '#4ff0ff', 0.4); S(s, X, Y + 40 + hmax - s.height * k, k); X += s.width * k + 28; });
+    Y += hmax + 70;
+  });
+}
+document.title = 'pronto';
+</script></body></html>
