@@ -19,8 +19,8 @@ const TOMADAS = {
       prep: (G, S) => { const v = S.W.sites.find((s) => s.b === 6); ir(G, S, v.x - 4, v.y + 3); G.setAuto([{ x: v.x + 4, y: v.y - 1, acao: 'ir' }]); } },
     { seg: 4.5, rot: 'Caldeira Adormecida', sub: 'Geodos de ametista no basalto, enxofre nas fumarolas',
       prep: (G, S) => { const v = S.W.sites.find((s) => s.b === 5); ir(G, S, v.x - 1, v.y + 2); G.setAuto([{ x: v.x + 1, y: v.y - 2, acao: 'ir' }]); } },
-    { seg: 5.5, rot: 'Ouralém guarda seus segredos...', sub: 'Uma placa de pressão na avenida das colunas',
-      prep: (G, S) => { const C = S.W.cidade, tr = S.W.traps[0]; acender(S); ir(G, S, C.x, tr.py + 3); S.cam.y = tr.py; G.setAuto([{ x: C.x, y: S.W.templo.y1 + 3, acao: 'ir' }]); } },
+    { seg: 6.5, rot: 'Ouralém guarda seus segredos...', sub: 'Uma placa de pressão na avenida das colunas — CORRA!',
+      prep: (G, S) => { const C = S.W.cidade, tr = S.W.traps[0]; acender(S); S.mobs = []; ir(G, S, C.x, tr.py + 1); S.p.y = tr.py + 1.2; S.cam.y = tr.py + 3; G.setAuto([{ x: C.x, y: tr.py, acao: 'ir' }, { esperar: 1.2 }, { x: C.x, y: S.W.templo.y1 + 3, acao: 'ir' }, { x: C.x - 2, y: S.W.templo.y1 + 3, acao: 'ir' }]); } },
     { seg: 6, rot: 'O Guardião de Ouralém', sub: 'Encaixe as três Tábuas Rúnicas no portal',
       prep: (G, S) => { const C = S.W.cidade; acender(S); ir(G, S, C.x, S.W.templo.y1 + 9); S.p.dir = 1; S.tabs = 3; G.despertarBoss(); S.toasts = []; S.boss.st = 1.2; G.setAuto([{ esperar: 1.5 }, { x: C.x + 2, y: S.W.templo.y1 + 8, acao: 'ir' }, { x: C.x - 2, y: S.W.templo.y1 + 9, acao: 'ir' }]); } },
     { seg: 5, rot: 'Pegue o Coração... e CORRA!', sub: 'A caverna desaba atrás de você',
@@ -101,7 +101,7 @@ const TOMADAS = {
   const dur = n / FPS;
   execSync(`python3 "${path.join(__dirname, 'trilha.py')}" ${dur.toFixed(2)} "${path.join(dir, 'trilha.wav')}" ${qual === 'trailer' ? 1 : 0}`);
   const out = path.join(OUT, qual === 'trailer' ? 'trailer_ouralem.mp4' : 'gameplay_ouralem.mp4');
-  execSync(`ffmpeg -y -loglevel error -framerate ${FPS} -i "${dir}/%05d.jpg" -i "${dir}/trilha.wav" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart "${out}"`);
+  execSync(`ffmpeg -y -loglevel error -framerate ${FPS} -i "${dir}/%05d.jpg" -i "${dir}/trilha.wav" -c:v libx264 -preset slow -crf 21 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart "${out}"`);
   fs.rmSync(dir, { recursive: true, force: true });
   console.log('vídeo:', out, dur.toFixed(1) + 's');
 })();

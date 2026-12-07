@@ -5,6 +5,7 @@ de console, jogo inicia, piloto automático completa a rota), faz commit/push e 
 Ao terminar, marca o item com `[x]` e a data, e anota no Diário abaixo.
 
 ## Desempenho e montagem
+- [ ] Trailer: reenquadrar a tomada da pedra rolante (câmera ao sul mostrando a pedra perseguindo o geólogo)
 - [ ] Medir tempo de quadro (1080p e 4K) e registrar no Diário como linha de base
 - [ ] Pré-renderizar o piso em blocos (chunks 16×16) e redesenhar só o que mudou
 - [ ] Iluminação: cache das luzes estáticas por bloco; evitar alocações por quadro (Map de linhas, arrays)

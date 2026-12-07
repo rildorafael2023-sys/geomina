@@ -285,7 +285,7 @@
   function drawPlayer() {
     const p = S.p;
     const sx = sxOf(p.x), sy = syOf(p.y);
-    if (p.inv > 0 && Math.floor(S.t * 16) % 2 === 0 && S.mode === 'play') return;
+    if (p.inv > 0 && !S.cine && Math.floor(S.t * 16) % 2 === 0 && S.mode === 'play') return;
     shadow(sx, sy, 8);
     const dirSpr = p.dir === 3 ? 2 : p.dir;
     const moving = p.anim > 0;
